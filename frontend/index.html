@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduLearn - Track-Based LMS Automation Engine</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background Accents -->
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+    <div class="bg-glow bg-glow-3"></div>
+
+    <div class="app-container">
+        <!-- 1. LOGIN SCREEN -->
+        <section id="login-screen" class="view-panel active">
+            <div class="glass-card login-card">
+                <div class="logo">
+                    <i class="fa-solid fa-graduation-cap logo-icon"></i>
+                    <h1>Edu<span>Learn</span></h1>
+                </div>
+                <p class="subtitle">Experience Track-Based Automation Workflows</p>
+                
+                <form id="login-form">
+                    <div class="input-group">
+                        <label for="username">Enter Your Username</label>
+                        <div class="input-wrapper">
+                            <i class="fa-regular fa-user input-icon"></i>
+                            <input type="text" id="username" required placeholder="e.g. alex_developer" autocomplete="off">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">
+                        <span>Get Started</span> <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- 2. TRACK SELECTOR SCREEN -->
+        <section id="track-screen" class="view-panel">
+            <header class="section-header">
+                <div class="logo-small">
+                    <i class="fa-solid fa-graduation-cap"></i> EduLearn
+                </div>
+                <span class="user-greeting">Welcome, <span class="username-display">Student</span>!</span>
+            </header>
+            
+            <div class="content-header">
+                <h2>Select Your Learning Track</h2>
+                <p>Choose a track to generate your personalized sequential roadmap instantly.</p>
+            </div>
+
+            <div id="tracks-grid" class="tracks-grid">
+                <!-- Track Cards dynamically injected here -->
+            </div>
+        </section>
+
+        <!-- 3. DASHBOARD SCREEN -->
+        <section id="dashboard-screen" class="view-panel">
+            <!-- Navigation Header -->
+            <header class="dashboard-header">
+                <div class="header-left">
+                    <div class="logo-small">
+                        <i class="fa-solid fa-graduation-cap"></i> Edu<span>Learn</span>
+                    </div>
+                    <div class="active-track-badge">
+                        <span id="active-track-name">Track Name</span>
+                    </div>
+                </div>
+                
+                <div class="header-right">
+                    <div class="stat-badge streak-badge" title="Daily streak of learning activity">
+                        <i class="fa-solid fa-fire fire-icon animate-pulse"></i>
+                        <span id="streak-count">0</span> Days
+                    </div>
+                    <div class="stat-badge user-profile">
+                        <i class="fa-solid fa-user-astronaut"></i>
+                        <span class="username-display">Student</span>
+                    </div>
+                    <button id="btn-change-track" class="btn btn-secondary btn-sm" title="Re-enroll in a different track">
+                        <i class="fa-solid fa-rotate-left"></i> Change Track
+                    </button>
+                </div>
+            </header>
+
+            <!-- Dashboard Grid Layout -->
+            <div class="dashboard-grid">
+                
+                <!-- LEFT COLUMN: Roadmap / Learning Path -->
+                <div class="grid-left-col">
+                    <div class="glass-card roadmap-card">
+                        <div class="card-header">
+                            <h3><i class="fa-solid fa-route"></i> Your Learning Path</h3>
+                            <div class="completion-info">
+                                <span class="completion-text">Completion Progress</span>
+                                <div class="completion-percentage-wrapper">
+                                    <span id="completion-percentage">0%</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Progress Bar -->
+                        <div class="progress-bar-container">
+                            <div id="progress-bar-fill" class="progress-bar-fill" style="width: 0%"></div>
+                        </div>
+
+                        <!-- Roadmap Path -->
+                        <div id="roadmap-path" class="roadmap-path">
+                            <!-- Modules and lessons dynamically generated -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RIGHT COLUMN: Interaction Panel (Lesson Viewer / Quiz Redirect / Locked Prompt) -->
+                <div class="grid-right-col">
+                    
+                    <!-- View: Locked state prompt -->
+                    <div id="interaction-locked" class="glass-card interaction-card active">
+                        <div class="card-empty-state">
+                            <div class="empty-icon-wrapper">
+                                <i class="fa-solid fa-lock"></i>
+                            </div>
+                            <h3>Select a Lesson to Begin</h3>
+                            <p>Interact with the learning path on the left. Click on any unlocked lesson to view its content and start coding.</p>
+                        </div>
+                    </div>
+
+                    <!-- View: Lesson Viewer -->
+                    <div id="interaction-lesson" class="glass-card interaction-card">
+                        <div class="lesson-header">
+                            <div class="lesson-meta">
+                                <span class="module-index-badge">Module 1</span>
+                                <span class="lesson-index-badge">Lesson 1 of 5</span>
+                            </div>
+                            <h2 id="lesson-title">Lesson Title</h2>
+                        </div>
+                        
+                        <div class="lesson-content-body">
+                            <p id="lesson-content-text">Lesson core concept details go here...</p>
+                            
+                            <div class="lesson-study-material">
+                                <div class="study-card">
+                                    <h4><i class="fa-solid fa-graduation-cap"></i> Core Concepts & Takeaways</h4>
+                                    <div class="study-key-points">
+                                        <ul id="study-points-list">
+                                            <!-- Dynamic key points injected here -->
+                                        </ul>
+                                    </div>
+                                    
+                                    <h4><i class="fa-solid fa-code"></i> Code Reference & Examples</h4>
+                                    <div class="sandbox-code-block">
+                                        <code id="sandbox-code">// Dynamic code example injected here</code>
+                                    </div>
+                                    
+                                    <div class="study-exercise">
+                                        <h5><i class="fa-solid fa-check-double"></i> Hands-On Practice Task</h5>
+                                        <p id="study-exercise-desc">Complete the code execution in your workspace to progress.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="lesson-footer">
+                            <button id="btn-complete-lesson" class="btn btn-primary btn-block">
+                                <i class="fa-solid fa-circle-check"></i> Complete Lesson & Unlock Next
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- View: Quiz Redirect Panel -->
+                    <div id="interaction-quiz" class="glass-card interaction-card">
+                        <div class="quiz-header">
+                            <div class="quiz-badge"><i class="fa-solid fa-award"></i> Module Quiz</div>
+                            <h2 id="quiz-title">Knowledge Evaluation</h2>
+                            <p>Unlock the next module by scoring 60% or higher. All questions must be completed.</p>
+                        </div>
+                        
+                        <form id="quiz-form" class="quiz-form-body">
+                            <div id="quiz-questions-container">
+                                <!-- Quiz questions injected dynamically -->
+                            </div>
+                            
+                            <div class="quiz-footer">
+                                <button type="submit" class="btn btn-success btn-block">
+                                    <i class="fa-solid fa-paper-plane"></i> Submit Answers for Validation
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- View: Quiz Results Panel -->
+                    <div id="interaction-quiz-result" class="glass-card interaction-card">
+                        <div id="result-content" class="quiz-result-body">
+                            <!-- Injected dynamically -->
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="toast hidden">
+        <i class="fa-solid fa-info-circle toast-icon"></i>
+        <span id="toast-message">Message text</span>
+    </div>
+
+    <!-- Vanilla Javascript Logic -->
+    <script src="app.js"></script>
+</body>
+</html>
